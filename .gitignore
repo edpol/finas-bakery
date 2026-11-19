@@ -1,0 +1,9 @@
+.DS_Store
+.idea
+.env
+src/public/test/
+src/public/img/old
+src/storage/*.sqlite
+src/storage/*.sqlite-shm
+src/storage/*.sqlite-wal
+src/storage/csrf.key
