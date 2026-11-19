@@ -8,3 +8,4 @@ src/storage/*.sqlite-shm
 src/storage/*.sqlite-wal
 src/storage/csrf.key
 large/
+old/
