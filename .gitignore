@@ -1,7 +1,7 @@
 **/.DS_Store
 **/.idea
 .env
-.impeccable/
+.claude/
 public/test/
 public/img/old/
 vendor/

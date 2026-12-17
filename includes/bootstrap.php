@@ -5,11 +5,12 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/common.php';
 
-$composerAutoload = '/opt/php-deps/vendor/autoload.php';
-if (is_file($composerAutoload)) {
-    require_once $composerAutoload;
+foreach (['/opt/php-deps/vendor/autoload.php', __DIR__ . '/../vendor/autoload.php'] as $composerAutoload) {
+    if (is_file($composerAutoload)) {
+        require_once $composerAutoload;
+        break;
+    }
 }
-
 /** Create or return the local SQLite database connection and orders table. */
 function db(): PDO
 {
