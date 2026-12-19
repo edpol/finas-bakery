@@ -1,7 +1,8 @@
 **/.DS_Store
 **/.idea
 .env
-.claude/
+.claude/*
+!.claude/skills/
 public/test/
 public/img/old/
 vendor/
