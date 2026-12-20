@@ -191,8 +191,13 @@ header.nav.scrolled {
 }
 
 .nav.scrolled .pill {
-    background: var(--pink-btn);
-    color: var(--espresso);
+    background: var(--brown-2);
+    color: var(--cream);
+    transition: background .2s;
+}
+
+.nav.scrolled .pill:hover {
+    background: var(--brown);
 }
 
 /* Hero */
@@ -234,7 +239,7 @@ header.nav.scrolled {
     transition: background .2s;
 }
 
-.btn-pink:hover, .nav.scrolled .pill:hover {
+.btn-pink:hover {
     background: var(--pink-btn-hover);
 }
 
@@ -574,26 +579,15 @@ form button {
     border: 0;
     border-radius: 1209px;
     padding: 17px;
-    background: var(--pink-btn);
-    color: var(--espresso);
+    background: var(--brown-2);
+    color: var(--cream);
     font: inherit;
     font-size: 16px;
-    font-weight: 500;
     cursor: pointer;
     transition: background .2s;
 }
 
 form button:hover {
-    background: var(--pink-btn-hover);
-}
-
-/* The custom-order message is the secondary path: it keeps the brown button. */
-.ask form button {
-    background: var(--brown-2);
-    color: var(--cream);
-}
-
-.ask form button:hover {
     background: var(--brown);
 }
 
@@ -708,7 +702,7 @@ footer ul li {
 }
 
 .social a:hover {
-    background: var(--pink-deep);
+    background: var(--caramel);
 }
 
 .legal {
