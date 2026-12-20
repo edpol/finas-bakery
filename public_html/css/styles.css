@@ -9,6 +9,32 @@
     --pink: #ffb3bd;
     --pink-dark: #e0507a;
     --pink-btn: #f78b9c;
+    --pink-btn-hover: #f4788c;
+
+    /* Text roles. --caramel stays for lines and large accents only. */
+    --caramel-ink: #8a5233;   /* caramel text on cream / cream-2: 5.4:1+ */
+    --caramel-soft: #dba783;  /* caramel text on brown / espresso: 4.7:1+ */
+    --ink-muted: #7d5746;     /* body copy on cream: 5.9:1 */
+    --placeholder: #856350;   /* 4.6:1 on cream-2, lighter than typed text */
+    --line: #a07d67;          /* input borders: 3.2:1 on cream-2 */
+    --pink-deep: #b8335a;     /* focus rings on light, carousel buttons: white text 5.7:1 */
+}
+
+::selection {
+    background: var(--pink);
+    color: var(--espresso);
+}
+
+:focus-visible {
+    outline: 3px solid var(--pink-deep);
+    outline-offset: 3px;
+}
+
+.hero :focus-visible,
+header.nav:not(.scrolled) :focus-visible,
+.reviews :focus-visible,
+footer :focus-visible {
+    outline-color: var(--pink);
 }
 
 * {
@@ -84,7 +110,7 @@ img {
     font-size: 15px;
     letter-spacing: .25em;
     text-transform: uppercase;
-    color: var(--caramel);
+    color: var(--caramel-ink);
     margin-bottom: 17px;
 }
 
@@ -165,8 +191,8 @@ header.nav.scrolled {
 }
 
 .nav.scrolled .pill {
-    background: var(--brown-2);
-    color: var(--cream);
+    background: var(--pink-btn);
+    color: var(--espresso);
 }
 
 /* Hero */
@@ -205,10 +231,15 @@ header.nav.scrolled {
 .btn-pink {
     background: var(--pink-btn);
     color: var(--espresso);
+    transition: background .2s;
+}
+
+.btn-pink:hover, .nav.scrolled .pill:hover {
+    background: var(--pink-btn-hover);
 }
 
 .btn-ghost {
-    border: 1px solid rgba(251, 247, 240, .4);
+    border: 1px solid rgba(251, 247, 240, .75);
     color: var(--cream);
 }
 
@@ -249,7 +280,7 @@ h2 {
 }
 
 .about p {
-    color: #9a7360;
+    color: var(--ink-muted);
     font-size: 17px;
     margin: 0 0 19px;
 }
@@ -285,7 +316,7 @@ h2 {
     font-size: 12px;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--caramel);
+    color: var(--caramel-ink);
 }
 
 /* Gallery */
@@ -330,8 +361,7 @@ h2 {
 }
 
 .reviews .eyebrow {
-    color: var(--pink-dark);
-    opacity: .8;
+    color: var(--pink);
 }
 
 .carousel {
@@ -361,7 +391,7 @@ h2 {
     height: 56px;
     border-radius: 50%;
     border: 2px solid var(--cream);
-    background: var(--pink-dark);
+    background: var(--pink-deep);
     color: #fff;
     font-size: 36px;
     font-weight: 600;
@@ -375,7 +405,7 @@ h2 {
 .car-btn.prev { left: -28px; }
 .car-btn.next { right: -28px; }
 .car-btn:disabled { opacity: .35; cursor: default; box-shadow: none; }
-.car-btn:not(:disabled):hover { background: #fff; color: var(--pink-dark); transform: translateY(-50%) scale(1.08); }
+.car-btn:not(:disabled):hover { background: #fff; color: var(--pink-deep); transform: translateY(-50%) scale(1.08); }
 
 .card {
     flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
@@ -390,8 +420,8 @@ h2 {
     font-family: Fraunces, serif;
     font-size: 53px;
     line-height: .6;
-    color: var(--pink-dark);
-    opacity: .6;
+    color: var(--pink);
+    opacity: .7;
     height: 27px;
 }
 
@@ -417,7 +447,7 @@ h2 {
 
 .card .role {
     font-size: 15px;
-    color: var(--caramel);
+    color: var(--caramel-soft);
 }
 
 /* Contact */
@@ -433,7 +463,7 @@ h2 {
 }
 
 .contact .lead {
-    color: var(--caramel);
+    color: var(--caramel-ink);
     max-width: 436px;
     margin: 19px 0 34px;
     font-size: 17px;
@@ -466,7 +496,7 @@ h2 {
 
 .info span {
     font-size: 16px;
-    color: var(--caramel);
+    color: var(--caramel-ink);
 }
 
 form {
@@ -483,7 +513,7 @@ form h3 {
 
 form .hint {
     font-size: 15px;
-    color: var(--caramel);
+    color: var(--caramel-ink);
     margin: 5px 0 24px;
 }
 
@@ -512,13 +542,24 @@ input, textarea {
     font-size: 16px;
     padding: 12px 17px;
     border-radius: 12px;
-    border: 1px solid var(--sand);
+    border: 1px solid var(--line);
     background: var(--cream-2);
     color: var(--espresso);
+    caret-color: var(--pink-deep);
+    transition: border-color .15s;
+}
+
+input:hover, textarea:hover {
+    border-color: var(--brown-2);
+}
+
+input:focus-visible, textarea:focus-visible {
+    border-color: var(--pink-deep);
+    outline-offset: 1px;
 }
 
 input::placeholder, textarea::placeholder {
-    color: rgba(203, 155, 115, .8);
+    color: var(--placeholder);
     opacity: 1;
 }
 
@@ -533,11 +574,27 @@ form button {
     border: 0;
     border-radius: 1209px;
     padding: 17px;
-    background: var(--brown-2);
-    color: var(--cream);
+    background: var(--pink-btn);
+    color: var(--espresso);
     font: inherit;
     font-size: 16px;
+    font-weight: 500;
     cursor: pointer;
+    transition: background .2s;
+}
+
+form button:hover {
+    background: var(--pink-btn-hover);
+}
+
+/* The custom-order message is the secondary path: it keeps the brown button. */
+.ask form button {
+    background: var(--brown-2);
+    color: var(--cream);
+}
+
+.ask form button:hover {
+    background: var(--brown);
 }
 
 /* Custom order message form */
@@ -553,7 +610,7 @@ form button {
 }
 
 .ask p {
-    color: var(--caramel);
+    color: var(--caramel-ink);
     margin: 10px 0 22px;
 }
 
@@ -619,7 +676,7 @@ footer h4 {
 }
 
 footer p, footer li {
-    color: var(--caramel);
+    color: var(--caramel-soft);
 }
 
 footer ul {
@@ -651,7 +708,7 @@ footer ul li {
 }
 
 .social a:hover {
-    background: var(--caramel);
+    background: var(--pink-deep);
 }
 
 .legal {
@@ -659,7 +716,7 @@ footer ul li {
     margin-top: 39px;
     padding-top: 24px;
     font-size: 13px;
-    color: var(--caramel);
+    color: var(--caramel-soft);
 }
 
 .legal .line {
