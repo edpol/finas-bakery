@@ -809,3 +809,219 @@ form .notice ul { margin: 0; padding-left: 18px; }
 form .notice a { color: inherit; font-weight: 600; }
 form .notice.ok { background: #e8f6ec; color: #1f6b3a; }
 form .notice.err { background: #fdecef; color: #a3213f; }
+
+/* Order page (order.php) */
+.order-body {
+    padding-bottom: 240px; /* room for the fixed order summary */
+}
+
+.order-page {
+    background: var(--cream-2);
+    padding: 131px 0 77px; /* clears the 75px fixed header */
+}
+
+.order-page h1 {
+    font-size: clamp(39px, 4vw, 48px);
+    line-height: 1.15;
+    color: var(--brown);
+    margin-bottom: 29px;
+}
+
+.order-page .order-form {
+    background: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    max-width: 760px;
+}
+
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 15px;
+}
+
+.menu-item {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 22px;
+    align-items: center;
+    padding: 17px;
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 19px;
+    transition: border-color .2s ease-out, box-shadow .2s ease-out;
+}
+
+.menu-item.is-picked {
+    border-color: var(--brown-2);
+    box-shadow: 0 0 0 1px var(--brown-2), 0 8px 24px rgba(58, 34, 24, .08);
+}
+
+.menu-photo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.menu-name {
+    font-size: 22px;
+    line-height: 1.2;
+    color: var(--brown);
+}
+
+.menu-price {
+    margin-top: 4px;
+    font-size: 17px;
+    color: var(--caramel-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.toppings {
+    border: 0;
+    padding: 0;
+    margin: 12px 0 0;
+}
+
+.toppings legend {
+    padding: 0;
+    font-size: 14px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--caramel-ink);
+    margin-bottom: 4px;
+}
+
+.order-page .toppings label,
+.order-page .pick {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 4px 0;
+    font-weight: 400;
+    color: var(--espresso);
+    cursor: pointer;
+}
+
+.order-page input[type="checkbox"],
+.order-page input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    flex: none;
+    accent-color: var(--brown-2);
+}
+
+.menu-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.order-page .pick {
+    font-weight: 500;
+    color: var(--brown);
+}
+
+.order-page .qty {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+}
+
+.order-page .qty input {
+    width: 84px;
+    padding: 9px 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.order-page .notice {
+    margin-bottom: 22px;
+}
+
+.summary-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: var(--cream);
+    border-top: 1px solid var(--sand);
+    box-shadow: 0 -10px 30px rgba(58, 34, 24, .10);
+    padding: 15px 19px;
+}
+
+.summary-inner {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px;
+    max-height: 96px;
+    overflow-y: auto;
+}
+
+.summary-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 2px 0;
+    font-size: 15px;
+    color: var(--espresso);
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-list .summary-empty {
+    color: var(--ink-muted);
+}
+
+.grand-total {
+    display: flex;
+    justify-content: space-between;
+    font-family: Fraunces, Georgia, serif;
+    font-size: 21px;
+    color: var(--brown);
+    border-top: 1px solid var(--sand);
+    padding-top: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-bar button {
+    margin-top: 10px;
+    padding: 14px;
+}
+
+@media (max-width: 600px) {
+    .menu-item {
+        grid-template-columns: 88px 1fr;
+        gap: 15px;
+        align-items: start;
+    }
+
+    .menu-photo {
+        width: 88px;
+        height: 88px;
+    }
+
+    .menu-controls {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--sand);
+        padding-top: 12px;
+    }
+
+    .summary-list {
+        max-height: 64px;
+    }
+}
