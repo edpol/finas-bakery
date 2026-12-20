@@ -9,7 +9,7 @@
     --pink: #ffb3bd;
     --pink-dark: #e0507a;
     --pink-btn: #f78b9c;
-    --pink-btn-hover: #f4788c;
+    --pink-btn-hover: #ef6a82; /* espresso text 5.0:1 */
 
     /* Text roles. --caramel stays for lines and large accents only. */
     --caramel-ink: #8a5233;   /* caramel text on cream / cream-2: 5.4:1+ */
@@ -190,14 +190,32 @@ header.nav.scrolled {
     color: var(--brown);
 }
 
+/* Buttons: every pill and form button lifts slightly and changes color on hover. */
+.pill, form button {
+    transition: background .2s ease-out, color .2s ease-out, border-color .2s ease-out,
+    transform .2s ease-out, box-shadow .2s ease-out;
+}
+
+.pill:hover, form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(58, 34, 24, .22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pill:hover, form button:hover { transform: none; }
+}
+
+.nav .pill:hover {
+    background: var(--pink);
+}
+
 .nav.scrolled .pill {
     background: var(--brown-2);
     color: var(--cream);
-    transition: background .2s;
 }
 
 .nav.scrolled .pill:hover {
-    background: var(--brown);
+    background: var(--espresso);
 }
 
 /* Hero */
@@ -236,7 +254,6 @@ header.nav.scrolled {
 .btn-pink {
     background: var(--pink-btn);
     color: var(--espresso);
-    transition: background .2s;
 }
 
 .btn-pink:hover {
@@ -246,6 +263,12 @@ header.nav.scrolled {
 .btn-ghost {
     border: 1px solid rgba(251, 247, 240, .75);
     color: var(--cream);
+}
+
+.btn-ghost:hover {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: var(--brown);
 }
 
 .scroll {
@@ -584,11 +607,10 @@ form button {
     font: inherit;
     font-size: 16px;
     cursor: pointer;
-    transition: background .2s;
 }
 
 form button:hover {
-    background: var(--brown);
+    background: var(--espresso);
 }
 
 /* Custom order message form */
@@ -615,7 +637,6 @@ form button:hover {
     background: var(--brown-2);
     color: var(--cream);
     padding: 14px 28px;
-    transition: background .2s;
 }
 
 .ask summary::-webkit-details-marker {
@@ -623,7 +644,7 @@ form button:hover {
 }
 
 .ask summary:hover {
-    background: var(--brown);
+    background: var(--espresso);
 }
 
 .ask summary:focus-visible {
