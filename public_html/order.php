@@ -8,6 +8,7 @@ $items = [
         'name' => 'Cinnamon Rolls',
         'price' => 35.00,
         'toppings' => [
+            'topping_0' => ['name' => 'Cream Cheese', 'price' => 0.00], // default, checked first
             'topping_1' => ['name' => 'Espresso', 'price' => 1.00],
             'topping_2' => ['name' => 'Biscoff',  'price' => 1.00],
         ],
@@ -115,16 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <?php if (!empty($item['toppings'])): ?>
                                     <fieldset class="toppings">
                                         <legend>Topping</legend>
-                                        <label>
-                                            <input type="radio"
-                                                   class="item-topping"
-                                                   name="toppings[<?= (int) $id ?>]"
-                                                   value=""
-                                                   data-name=""
-                                                   data-price="0"
-                                                   checked>
-                                            None (+$0.00)
-                                        </label>
+                                        <?php $firstTopping = true; ?>
                                         <?php foreach ($item['toppings'] as $key => $topping): ?>
                                             <label>
                                                 <input type="radio"
@@ -132,10 +124,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                                        name="toppings[<?= (int) $id ?>]"
                                                        value="<?= htmlspecialchars($key) ?>"
                                                        data-name="<?= htmlspecialchars($topping['name']) ?>"
-                                                       data-price="<?= number_format($topping['price'], 2, '.', '') ?>">
+                                                       data-price="<?= number_format($topping['price'], 2, '.', '') ?>"
+                                                       <?= $firstTopping ? 'checked' : '' ?>>
                                                 <?= htmlspecialchars($topping['name']) ?>
                                                 (+$<?= number_format($topping['price'], 2) ?>)
                                             </label>
+                                            <?php $firstTopping = false; ?>
                                         <?php endforeach; ?>
                                     </fieldset>
                                 <?php endif; ?>
