@@ -812,7 +812,19 @@ form .notice.err { background: #fdecef; color: #a3213f; }
 
 /* Order page (order.php) */
 .order-body {
-    padding-bottom: 240px; /* room for the fixed order summary */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.order-body main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.order-body .order-page {
+    flex: 1;
 }
 
 .order-page {
@@ -945,21 +957,17 @@ form .notice.err { background: #fdecef; color: #a3213f; }
     margin-bottom: 22px;
 }
 
+/* Rides the bottom of the screen while you scroll the items, then stops above the footer. */
 .summary-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: sticky;
+    bottom: 12px;
     z-index: 40;
+    margin-top: 22px;
     background: var(--cream);
-    border-top: 1px solid var(--sand);
-    box-shadow: 0 -10px 30px rgba(58, 34, 24, .10);
+    border: 1px solid var(--sand);
+    border-radius: 19px;
+    box-shadow: 0 -6px 24px rgba(58, 34, 24, .10);
     padding: 15px 19px;
-}
-
-.summary-inner {
-    max-width: 760px;
-    margin: 0 auto;
 }
 
 .summary-list {
