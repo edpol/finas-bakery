@@ -195,10 +195,9 @@ try {
     <section class="about" id="about">
         <div class="wrap grid">
             <div class="zoom main"><img src="img/about-baker.jpg" alt="Fina and the baker"></div>
-            <div>
+            <div class="about-copy">
                 <div class="eyebrow">About Us</div>
                 <h2>About Fina's<br>Bakery and Treats</h2>
-                <div class="spacer-24"></div>
                 <p>Fina's Bakery and Treats began with a love of food, family, and bringing people together. Growing up
                     in a big family, I learned that food was about more than what was on the table. It was the care that
                     went into every homemade meal and the joy of sharing it.</p>
@@ -240,7 +239,6 @@ try {
             <div class="eyebrow center">Kind Words</div>
             <h2>Loved by our community</h2>
             <div class="carousel" id="carousel">
-                <button type="button" class="car-btn prev" aria-label="Previous reviews">&#8249;</button>
                 <div class="cards" tabindex="0" aria-label="Customer reviews">
                     <!-- Lily B. -->
                     <div class="card">
@@ -300,14 +298,17 @@ try {
                     </div>
 
                 </div>
-                <button type="button" class="car-btn next" aria-label="Next reviews">&#8250;</button>
+                <div class="car-nav">
+                    <button type="button" class="car-btn prev" aria-label="Previous reviews">&#8249;</button>
+                    <button type="button" class="car-btn next" aria-label="Next reviews">&#8250;</button>
+                </div>
             </div>
         </div>
     </section>
 
     <section class="contact" id="contact">
         <div class="wrap grid">
-            <div>
+            <div class="contact-intro">
                 <div class="eyebrow">Get in Touch</div>
                 <h2>Send us a hello</h2>
                 <p class="lead">We are a homemade bakery based in Hollywood, FL. Order online to reserve your treats for
@@ -320,38 +321,8 @@ try {
                     <div class="ico">✆</div>
                     <div><b>Phone</b><span><a href="tel:+17542757237">(754) 275-7237</a></span></div>
                 </div>
-                <div class="ask">
-                    <h3>Don't see what you're looking for?</h3>
-                    <p>Reach out about other options, custom orders or a special event. We'd be happy to hear what you have in mind.</p>
-                    <details<?= $sent || $msgErrors || $msgFailed ? ' open' : '' ?>>
-                        <summary class="pill">Email us about a custom order</summary>
-                        <form method="post" action="#contact">
-                            <input type="hidden" name="form" value="message">
-                            <input type="hidden" name="csrf_token" value="<?= e($formToken) ?>">
-                            <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-                            <?php if ($sent): ?>
-                                <div class="notice ok" role="status">Thank you! Your message was sent, and we'll be in touch soon.</div>
-                            <?php endif; ?>
-                            <?php if ($msgFailed): ?>
-                                <div class="notice err" role="alert">We're so sorry, we couldn't send your message right now.
-                                    Please give us a call at <a href="tel:+17542757237"><?= e(PHONE_DISPLAY) ?></a>.</div>
-                            <?php elseif ($msgErrors): ?>
-                                <div class="notice err" role="alert">
-                                    <ul><?php foreach ($msgErrors as $error): ?><li><?= e($error) ?></li><?php endforeach; ?></ul>
-                                </div>
-                            <?php endif; ?>
-                            <label for="msg_name">Name <i>*</i></label>
-                            <input id="msg_name" name="msg_name" value="<?= e($msg['name']) ?>" maxlength="100" autocomplete="name" required>
-                            <label for="msg_email">Email <i>*</i></label>
-                            <input id="msg_email" type="email" name="msg_email" value="<?= e($msg['email']) ?>" maxlength="254" autocomplete="email" required>
-                            <label for="msg_message">Message <i>*</i></label>
-                            <textarea id="msg_message" name="msg_message" maxlength="2000" required><?= e($msg['message']) ?></textarea>
-                            <button type="submit">Send Message</button>
-                        </form>
-                    </details>
-                </div>
             </div>
-            <form method="post" action="#contact">
+            <form class="order-form" method="post" action="#contact">
                 <input type="hidden" name="csrf_token" value="<?= e($formToken) ?>">
                 <h3>Order Form</h3>
                 <div class="hint">Orders need at least 2 full days notice before pickup.</div>
@@ -382,6 +353,36 @@ try {
                 </div>
                 <button type="submit">Submit Order</button>
             </form>
+            <div class="ask">
+                <h3>Don't see what you're looking for?</h3>
+                <p>Reach out about other options, custom orders or a special event. We'd be happy to hear what you have in mind.</p>
+                <details<?= $sent || $msgErrors || $msgFailed ? ' open' : '' ?>>
+                    <summary class="pill">Email us about a custom order</summary>
+                    <form method="post" action="#contact">
+                        <input type="hidden" name="form" value="message">
+                        <input type="hidden" name="csrf_token" value="<?= e($formToken) ?>">
+                        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+                        <?php if ($sent): ?>
+                            <div class="notice ok" role="status">Thank you! Your message was sent, and we'll be in touch soon.</div>
+                        <?php endif; ?>
+                        <?php if ($msgFailed): ?>
+                            <div class="notice err" role="alert">We're so sorry, we couldn't send your message right now.
+                                Please give us a call at <a href="tel:+17542757237"><?= e(PHONE_DISPLAY) ?></a>.</div>
+                        <?php elseif ($msgErrors): ?>
+                            <div class="notice err" role="alert">
+                                <ul><?php foreach ($msgErrors as $error): ?><li><?= e($error) ?></li><?php endforeach; ?></ul>
+                            </div>
+                        <?php endif; ?>
+                        <label for="msg_name">Name <i>*</i></label>
+                        <input id="msg_name" name="msg_name" value="<?= e($msg['name']) ?>" maxlength="100" autocomplete="name" required>
+                        <label for="msg_email">Email <i>*</i></label>
+                        <input id="msg_email" type="email" name="msg_email" value="<?= e($msg['email']) ?>" maxlength="254" autocomplete="email" required>
+                        <label for="msg_message">Message <i>*</i></label>
+                        <textarea id="msg_message" name="msg_message" maxlength="2000" required><?= e($msg['message']) ?></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </details>
+            </div>
         </div>
     </section>
 </main>
